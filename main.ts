@@ -49,5 +49,13 @@ if (!/^Day 3 of the five-minute task: /.test(text)) {
   console.error('gate fail: status must open on day 3 of the five-minute task');
   process.exit(1);
 }
+if (text.includes('  ')) {
+  console.error('gate fail: entry must not carry double spaces');
+  process.exit(1);
+}
+if (text !== text.trim()) {
+  console.error('gate fail: entry must not carry edge whitespace');
+  process.exit(1);
+}
 console.log(`entry.txt written: ${chars}/160 characters`);
 console.log(text);
